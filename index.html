@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>線上抽心願系統</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f3f3f3; }
+    h1 { text-align: center; }
+    .card { background: white; padding: 20px; border-radius: 12px; max-width: 400px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: 1px solid #bbb; }
+    button { background: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background: #45a049; }
+    #result { margin-top: 20px; font-weight: bold; text-align: center; }
+  </style>
+</head>
+<body>
+
+<h1>線上抽心願系統</h1>
+<div class="card">
+  <label>你的名字：</label>
+  <input id="nameInput" placeholder="例如：Joii" />
+
+  <label>你的心願：</label>
+  <input id="wishInput" placeholder="例如：想收到圍巾" />
+
+  <button onclick="submitWish()">送出心願</button>
+  <button onclick="drawWish()">我要抽心願</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  const wishes = {}; // { name: wish }
+
+  function submitWish() {
+    const name = document.getElementById('nameInput').value.trim();
+    const wish = document.getElementById('wishInput').value.trim();
+
+    if (!name || !wish) {
+      alert("請填寫名字與心願！");
+      return;
+    }
+
+    wishes[name] = wish;
+    document.getElementById('result').innerText = "心願上傳成功！";
+  }
+
+  function drawWish() {
+    const name = document.getElementById('nameInput').value.trim();
+    if (!name) {
+      alert("抽心願前請先輸入你的名字！");
+      return;
+    }
+
+    const keys = Object.keys(wishes);
+    if (keys.length < 2) {
+      alert("至少要有兩個人填寫心願才能抽！");
+      return;
+    }
+
+    // 避免抽到自己的
+    const available = keys.filter(n => n !== name);
+
+    if (available.length === 0) {
+      alert("你不能抽到自己的心願，但目前只有你一個人提交心願。");
+      return;
+    }
+
+    const randomName = available[Math.floor(Math.random() * available.length)];
+    const selectedWish = wishes[randomName];
+
+    document.getElementById('result').innerText = `你抽到：${randomName} 的心願\n「${selectedWish}」`;
+  }
+</script>
+
+</body>
+</html>
